@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/.env
+
+# Data: reproducible from etl/ (see README). The places extract is committed
+# because Overture only keeps the latest ~2 releases on S3; deploys build the
+# DB from it.
+data/*.parquet
+!data/sf_places_raw.parquet
+data/*.db
+data/*.tmp
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# OS / IDE
+.DS_Store
+.idea/
