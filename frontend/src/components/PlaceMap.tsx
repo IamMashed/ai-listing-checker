@@ -1,9 +1,11 @@
 import * as maplibregl from 'maplibre-gl'
 import type { Map as MapLibreMap, Marker } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
-// MapLibre renders tiles in a module Web Worker. Let Vite bundle that worker
-// and hand MapLibre its URL; the default relative lookup breaks under Vite.
-import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
+// MapLibre renders tiles in a module Web Worker. Its default relative lookup
+// breaks under Vite, so ship the prebuilt worker file as-is (?url, not
+// ?worker: re-bundling it produced a worker that never rendered tiles in
+// production builds) and hand MapLibre its URL.
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { useEffect, useRef } from 'react'
 
 maplibregl.setWorkerUrl(workerUrl)

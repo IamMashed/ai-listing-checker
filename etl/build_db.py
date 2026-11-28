@@ -77,7 +77,8 @@ def read_parquet(path: Path) -> list[dict]:
     import duckdb
 
     con = duckdb.connect()
-    con.sql("LOAD spatial; SET geometry_always_xy = true;")
+    # INSTALL is a no-op when present; needed on fresh machines (e.g. Docker).
+    con.sql("INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;")
     rel = con.sql(f"""
         SELECT id,
                trim(names.primary)                      AS name,

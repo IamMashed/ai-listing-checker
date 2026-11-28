@@ -5,8 +5,6 @@ import { defineConfig } from 'vite'
 // proxying keeps the app single-origin, the same as in production.
 export default defineConfig({
   plugins: [react()],
-  // MapLibre's worker is an ES module (see PlaceMap.tsx).
-  worker: { format: 'es' },
   build: {
     // MapLibre alone is ~1 MB minified; it's split into its own lazy chunk
     // (see App.tsx), so the warning about it isn't actionable.
