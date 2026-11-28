@@ -31,6 +31,8 @@ export default function App() {
   const [route, setRoute] = useState<Route>(readUrl)
   const [meta, setMeta] = useState<DatasetMeta | null>(null)
   const [highlightId, setHighlightId] = useState<string | null>(null)
+  // Bumped when going home, to remount (and so clear) the search box.
+  const [searchKey, setSearchKey] = useState(0)
   const { placeId, view } = route
 
   useEffect(() => {
@@ -57,6 +59,14 @@ export default function App() {
 
   const openReport = (id: string) => go({ placeId: id, view: 'report' })
 
+  function goHome(e: React.MouseEvent<HTMLAnchorElement>) {
+    // Let modified clicks (new tab, etc.) behave like a normal link.
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+    e.preventDefault()
+    go({ placeId: null, view: 'report' })
+    setSearchKey((k) => k + 1)
+  }
+
   const focus = useMemo<MapPoint | null>(() => {
     const p = report.data?.place
     return p ? { id: p.id, name: p.name, lat: p.lat, lon: p.lon, closed: p.status === 'permanently_closed' } : null
@@ -76,7 +86,9 @@ export default function App() {
 
   const hero = (
     <header className="hero">
-      <p className="eyebrow">San Francisco businesses</p>
+      <p className="eyebrow">
+        <a href="/" onClick={goHome}>San Francisco businesses</a>
+      </p>
       <h1>How do AI assistants see my business?</h1>
       <p className="lede">
         AI assistants increasingly answer “where should I go?” from open place data.
@@ -92,7 +104,7 @@ export default function App() {
       )}
     </footer>
   )
-  const search = <SearchBox onSelect={(place) => openReport(place.id)} />
+  const search = <SearchBox key={searchKey} onSelect={(place) => openReport(place.id)} />
 
   if (placeId && view === 'compare') {
     const d = comparison.data

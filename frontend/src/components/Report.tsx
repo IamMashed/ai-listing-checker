@@ -46,6 +46,27 @@ function Issue({ issue }: { issue: ReportIssue }) {
   )
 }
 
+// Where the listing's data is managed. Shown on every report: owners with a
+// perfect listing still need to know where to keep it current.
+function SourceCallout({ source, hasIssues }: { source: ReportData['source']; hasIssues: boolean }) {
+  return (
+    <div className="fix-callout">
+      <p>
+        Your listing comes from <strong>{source.label}</strong>
+        {hasIssues
+          ? ', so every fix below is made there. '
+          : '. Keep it up to date there: '}
+        {hasIssues ? 'Changes' : 'changes'} reach AI assistants with Overture's next monthly release.
+      </p>
+      {source.url && source.cta && (
+        <a href={source.url} target="_blank" rel="noreferrer" className="button">
+          {source.cta} ↗
+        </a>
+      )}
+    </div>
+  )
+}
+
 function RecordRow({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="record-row">
@@ -88,30 +109,23 @@ export default function Report({ report, onCompare }: Props) {
         )}
       </div>
 
-      {report.issues.length > 0 ? (
+      {report.issues.length === 0 && (
+        <p className="all-good">
+          Your listing is complete. AI assistants have everything they need to recommend you.
+        </p>
+      )}
+
+      <SourceCallout source={source} hasIssues={report.issues.length > 0} />
+
+      {report.issues.length > 0 && (
         <section>
           <h3 className="section-title">What to fix</h3>
-          <div className="fix-callout">
-            <p>
-              Your listing comes from <strong>{source.label}</strong>, so every fix below is made
-              there. Changes reach AI assistants with Overture's next monthly release.
-            </p>
-            {source.url && source.cta && (
-              <a href={source.url} target="_blank" rel="noreferrer" className="button">
-                {source.cta} ↗
-              </a>
-            )}
-          </div>
           <ol className="issues">
             {report.issues.map((issue) => (
               <Issue key={issue.code} issue={issue} />
             ))}
           </ol>
         </section>
-      ) : (
-        <p className="all-good">
-          Your listing is complete. AI assistants have everything they need to recommend you.
-        </p>
       )}
 
       {report.looks_good.length > 0 && (

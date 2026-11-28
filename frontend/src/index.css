@@ -98,6 +98,9 @@ h1 {
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
+.eyebrow a { color: inherit; text-decoration: none; }
+.eyebrow a:hover { color: var(--accent); text-decoration: underline; }
+.eyebrow a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
 .lede { margin: 0; font-size: 17px; color: var(--ink-soft); }
 
 /* Search */
@@ -276,7 +279,7 @@ footer a { color: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 14px;
+  margin: 20px 0 0;
   padding: 14px 16px;
   background: #eef2f8;
   border-radius: 10px;
@@ -325,7 +328,7 @@ button.button { border: 0; font: inherit; font-size: 14px; font-weight: 600; cur
 .pill-minor { background: var(--minor-bg); color: var(--minor); }
 
 .all-good {
-  margin: 24px 0 0;
+  margin: 20px 0 0;
   padding: 14px 16px;
   background: var(--good-bg);
   color: var(--good);
